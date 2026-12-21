@@ -29,7 +29,7 @@ Required toolchain characteristics on macOS:
 
 Do not attempt to compile native AppKit targets or run `build.sh` on Linux or Windows. Do not replace Apple frameworks with cross-platform substitutes.
 
-### Cloud & Container Agent Sandboxes (e.g., Jules on Linux)
+### Cloud & Container Agent Sandboxes (Headless Linux)
 - Acknowledge that the sandbox environment is a headless Linux container lacking Apple SDKs, `AppKit`, `xcrun`, `actool`, `codesign`, and `build.sh` execution support.
 - Do not attempt native build, run, or bundle commands in Linux sandboxes.
 - Rely on static analysis, type checking logic, structural reasoning, and diff inspection.
@@ -54,7 +54,7 @@ For faster iteration during source-only changes, `xcodebuild test` is the minimu
 
 When a change affects actual app behavior, prefer validating the built `.app` rather than relying only on compilation.
 
-### In a Headless Linux Sandbox (e.g., Jules):
+### In a Headless Linux Sandbox:
 
 - **Do NOT execute `xcodebuild` or `./build.sh`**.
 - Perform static verification of imports, actor boundaries, method signatures, and API compatibility.
@@ -165,7 +165,7 @@ Before declaring a task complete:
   1. Run `xcodebuild test -project Slumbr.xcodeproj -scheme Slumbr -destination 'platform=macOS'`.
   2. Run `./build.sh` (Release build) when source changes affect compilation.
   3. Run `./build.sh` for app-bundle or packaging changes.
-- **In Jules / Linux Sandbox:**
+- **In a Headless Linux Sandbox:**
   1. Skip native build and packaging executions.
   2. Thoroughly verify code diffs against Swift 6 concurrency, type safety, and target SDK API availability.
   3. Add or update Swift Testing coverage (`import Testing`, `@Suite`/`@Test`/`#expect`) in `Tests/SlumbrTests` for behavioral changes in `SlumbrCore`.
@@ -208,7 +208,7 @@ Do not:
 
 When a task is ambiguous, infer intent from the existing architecture and README, then make the narrowest safe change.
 
-## Git / Jules Workflow
+## Git Workflow
 
 Before editing:
 
